@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Para Juliana</title>
+<meta name="description" content="Juliana, este cantinho é seu. Tudo o que eu fizer pra você vem morar aqui.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://mpaiva.github.io/Ju/">
+<meta property="og:title" content="Para Juliana">
+<meta property="og:description" content="Juliana, este cantinho é seu. Tudo o que eu fizer pra você vem morar aqui.">
+<meta property="og:image" content="https://mpaiva.github.io/Ju/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A fita vermelha escreve Ju">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A personal page in Portuguese that gathers animated cards made as gifts for Juliana. A red satin ribbon, pulled by a small light, writes Ju and unrolls down a rose-coloured page as you scroll, past large animated covers that open each card. The newest or celebrated card is always at the top.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#fbd3c6">
+<style>
+@font-face{font-family:Rosarivo;src:url(fonts/rosarivo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rosarivo;font-style:italic;src:url(fonts/rosarivo-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Averia;src:url(fonts/averia-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bellota;font-weight:700;src:url(fonts/bellota.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#4b0f2c;--side:max(16px,5vw,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:#fbd3c6}
+body{margin:0;position:relative;overflow-x:clip;color:var(--ink);background:linear-gradient(#fbd3c6,#f7b6b4 55%,#f19fae);font:400 20px/1.45 Rosarivo,Georgia,serif}
+#fita{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+header,main,footer{position:relative;padding-inline:var(--side)}
+main{max-width:calc(1160px + 2*var(--side));margin:auto}
+header{text-align:center;padding-top:calc(var(--ju) + env(safe-area-inset-top,0px));--ju:clamp(250px,43svh,460px)}
+h1{margin:0 auto;font-weight:400;font-size:clamp(33px,2.4vw + 24px,54px);line-height:1.1;text-wrap:balance}
+header p{max-width:21em;margin:.6em auto 0;text-wrap:balance}
+.vao{height:clamp(104px,15vh,150px)}
+h2{margin:0 0 18px;font-weight:400;font-size:clamp(28px,1.6vw + 21px,40px);line-height:1.15}
+.peca{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;overflow:hidden;isolation:isolate;min-height:clamp(470px,74svh,640px);padding:clamp(22px,4vw,48px);border-radius:26px;text-decoration:none;background:var(--fundo);color:var(--tinta);box-shadow:0 2px 0 #ffffff55 inset,0 22px 44px -18px #4b0f2c80;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:scale .25s cubic-bezier(.2,0,0,1)}
+.peca:active{scale:.98}
+.peca canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.peca>:not(canvas){max-width:20em}
+.peca h3{margin:.12em 0 .18em;font:400 clamp(38px,3vw + 27px,66px)/1.02 var(--fonte),Georgia,serif;text-wrap:balance}
+.peca p{margin:0;line-height:1.35;text-wrap:balance}
+.peca small{font-size:18px}
+.abrir{display:inline-flex;align-items:center;min-height:50px;margin-top:18px;padding:8px 26px;border-radius:99px;background:var(--tinta);color:var(--fundo)}
+.grade{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.pasta{position:relative;margin-top:52px;padding:clamp(20px,3.4vw,40px);border-radius:0 26px 26px 26px;background:#2f78b0;color:#fff;box-shadow:0 22px 44px -18px #4b0f2c80}
+.pasta::before{content:"";position:absolute;left:0;bottom:calc(100% - 1px);width:min(58%,300px);height:44px;background:inherit;clip-path:polygon(0 14px,4px 4px,14px 0,calc(100% - 44px) 0,calc(100% - 30px) 5px,100% 100%,0 100%)}
+.pasta h2{position:relative;margin:-34px 0 .5em}
+.pasta .peca{min-height:560px;box-shadow:0 14px 26px -14px #0b2b48b0}
+.atalho{display:inline-block;padding:10px 8px;color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+footer{text-align:center;padding-top:clamp(270px,42vh,360px);padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+footer p{margin:0;font-size:clamp(24px,1.2vw + 19px,32px);line-height:1.3;text-wrap:balance}
+footer em{display:block;font-size:1.6em}
+#pausa{min-height:44px;margin-top:22px;padding:6px 16px;border:0;background:none;font:inherit;font-size:17px;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#pausa{display:none}.peca{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="fita" aria-hidden="true"></canvas>
+<header>
+  <h1>Juliana, este cantinho é seu</h1>
+  <p>Tudo o que eu fizer pra você vem morar aqui.</p>
+  <a class="atalho" id="atalho" href="#duda" hidden>Pastinha da Duda</a>
+</header>
+<main>
+  <div class="vao"></div>
+  <div id="destaque"></div>
+  <section id="mais" hidden>
+    <div class="vao"></div>
+    <h2>Mais pra você</h2>
+    <div class="grade" id="grade"></div>
+  </section>
+  <section id="duda" hidden>
+    <div class="vao"></div>
+    <div class="pasta" id="pasta"><h2>Duda</h2><div class="grade" id="gradeDuda"></div></div>
+  </section>
+</main>
+<footer>
+  <p>E ainda vem muito mais.<em>Seu Celo</em></p>
+  <button id="pausa" type="button">Pausar movimento</button>
+</footer>
+<script src="pecas.js"></script>
+<script src="capas.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), still = matchMedia('(prefers-reduced-motion:reduce)');
+let W = 0, clock = 0, paused = false;
+
+// ---- the pieces ----
+const now = new Date(), hoje = String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+const ordered = [...PECAS].sort((a, b) => b.data.localeCompare(a.data)); // same day keeps the order of the list
+const newest = ordered.filter(p => p.para !== 'duda'), hers = ordered.filter(p => p.para === 'duda'); // Duda has her own folder; the top of the page is always Ju's
+const chosen = newest.find(p => p.id === DESTAQUE), feast = newest.find(p => p.celebra === hoje), top = chosen || feast || newest[0];
+const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e };
+const covers = [];
+const card = (p, first) => {
+  const c = CAPAS[p.capa] || { fundo: '#7d1538', tinta: '#fff1ea', fonte: 'Rosarivo' }, a = document.createElement('a'), cv = document.createElement('canvas');
+  a.className = 'peca'; a.href = p.link; a.style.cssText = `--fundo:${c.fundo};--tinta:${c.tinta};--fonte:${c.fonte}`; cv.setAttribute('aria-hidden', 'true');
+  const [y, m, d] = p.data.split('-').map(Number), date = new Date(y, m - 1, d).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+  a.append(cv, el('small', first ? (top === feast ? 'Hoje a gente celebra' : top === chosen ? 'Escolhido pra você' : 'O mais novo') : date), el('h3', p.titulo), el('p', p.ocasiao + '. ' + p.linha), el('span', p.tipo === 'poema' ? 'Ler o poema' : 'Abrir o cartão', 'abrir'));
+  const o = { cv, g: cv.getContext('2d'), draw: c.desenho, seen: true, over: 0, touch: 0, w: 0, h: 0 };
+  a.addEventListener('pointerenter', () => o.over = 1); for (const t of ['pointerleave', 'pointercancel']) a.addEventListener(t, () => o.over = 0);
+  if (o.draw) covers.push(o); return a;
+};
+if (top) $('destaque').append(card(top, true));
+const rest = newest.filter(p => p !== top); $('mais').hidden = !rest.length; $('grade').append(...rest.map(p => card(p)));
+$('duda').hidden = $('atalho').hidden = !hers.length; $('gradeDuda').append(...hers.map(p => card(p)));
+const watch = new IntersectionObserver(es => es.forEach(e => { const o = covers.find(c => c.cv === e.target); o.seen = e.isIntersecting }), { rootMargin: '80px' }); covers.forEach(o => watch.observe(o.cv));
+
+// ---- one ribbon from the first word to the last, laid out around whatever is on the page ----
+const JU = [[-.15,-.5],[-.05,-.85],[.4,-1.05],[.95,-1],[1.2,-1.08],[1.06,-.5],[.92,.4],[.72,1.3],[.35,1.75],[-.02,1.55],[.15,1.15],[.7,.88],[1.25,.55],[1.55,.02],[1.48,.55],[1.58,.95],[1.9,.93],[2.2,.5],[2.34,.02],[2.28,.55],[2.4,.96],[2.72,.88],[3.1,.35]];
+const fc = $('fita'), fg = fc.getContext('2d'), GAP = 6;
+let path = [], reach = [], written = 0, size = 20, head = 0, far = 0, canvasY = 0, canvasH = 0, sun = null;
+const layout = () => {
+  W = document.body.clientWidth; const box = e => { const r = e.getBoundingClientRect(); return { t: r.top + scrollY, b: r.bottom + scrollY, l: r.left, r: r.right } };
+  const title = box(document.querySelector('h1')), k = Math.min(W * .8 / 3.3, title.t * .8 / 2.9, 150), x = W / 2 - k * 1.5, y = title.t - k * 2.1;
+  size = clamp(k * .26, 18, 36); sun = [W / 2, y + k * .2, k * 2.15];
+  const p = [[-70, y + k * .5], [x - k * .7, y + k * .25], ...JU.map(q => [x + q[0] * k, y + q[1] * k])];
+  const start = curve(p), jEnd = evenly(start, GAP).length;
+  const blocks = [box($('destaque')), ...(rest.length ? [box($('grade'))] : []), ...(hers.length ? [box($('pasta'))] : [])], gaps = [...document.querySelectorAll('.vao')].filter(e => e.offsetHeight).map(box);
+  let side = 1; const line = [...p], edge = (s, B) => s > 0 ? B.r : B.l;
+  line.push([Math.min(W + 30, x + k * 3.9), y + k * .9], [Math.min(W + 34, title.r + 60), title.t + 20]);
+  gaps.forEach((G, i) => { // cross each gap with a loop, then run down behind the edge of what follows
+    const B = blocks[i], m = (G.t + G.b) / 2, a = Math.min(G.b - G.t, 130) * .34, c = W / 2, s = side, X = Math.min(W * .36, 380);
+    line.push([Math.min(W + 24, c + X * 1.35) * (s > 0) + Math.max(-24, c - X * 1.35) * (s < 0), G.t - 4], [c + s * X * .8, m + a * .5], [c + s * X * .28, m + a * .55], [c - s * X * .1, m - a * .5], [c + s * X * .02, m - a * 1.05], [c + s * X * .16, m - a * .4], [c - s * X * .1, m + a * .7], [c - s * X * .6, m + a * .1]);
+    side = -s; const E = edge(side, B), out = Math.min(26, (W - (B.r - B.l)) / 2);
+    line.push([E + side * out * .8, G.b + 14]); for (let q = G.b + 150, j = 0; q < B.b - 60; q += 130, j++) line.push([E + side * (j % 2 ? out : -14), q]); line.push([E + side * out * .5, B.b - 10]);
+  });
+  const foot = box(document.querySelector('footer p')), last = blocks.at(-1), r = Math.min((foot.t - last.b) * .27, W * .22), hy = foot.t - r * 1.55, c = W / 2; // it ends as a heart
+  line.push([c + side * r * 1.9, last.b + r * .5], [c + side * r * 1.75, hy + r * .9], [c + side * r * .7, hy + r * 1.12]);
+  for (let i = 0; i <= 26; i++) { const t = Math.PI - side * (.02 + i / 26 * (TAU - .04)); line.push([c + r * Math.sin(t) ** 3 * -1 * -1, hy - r * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16]) }
+  path = evenly(curve(line), GAP); written = jEnd; let m = 0; reach = path.map(q => m = Math.max(m, q[1]));
+  canvasH = Math.min(innerHeight * 2, document.body.scrollHeight); const d = Math.min(devicePixelRatio || 1, 2);
+  fc.width = W * d; fc.height = canvasH * d; fc.style.height = canvasH + 'px'; canvasY = -1e9;
+  for (const o of covers) { o.w = o.cv.clientWidth; o.h = o.cv.clientHeight; o.cv.width = o.w * d; o.cv.height = o.h * d }
+  if (still.matches) head = far = path.length; else { head = Math.min(head, path.length); far = Math.min(far, path.length) }
+};
+const goal = () => { // how far the light may go for this scroll position
+  if (scrollY + innerHeight > document.body.scrollHeight - 30) return path.length - 1;
+  const y = scrollY + innerHeight * .66; let a = written, b = path.length - 1; while (a < b) { const m = (a + b + 1) >> 1; reach[m] <= y ? a = m : b = m - 1 } return a;
+};
+const draw = () => {
+  const d = Math.min(devicePixelRatio || 1, 2), s = still.matches ? 0 : 1, H = document.body.scrollHeight;
+  const want = clamp(scrollY - (canvasH - innerHeight) / 2, 0, Math.max(0, H - canvasH));
+  if (Math.abs(want - canvasY) > innerHeight * .2 || want === 0 || want === H - canvasH) { canvasY = want; fc.style.transform = `translateY(${want}px)` }
+  fg.setTransform(d, 0, 0, d, 0, 0); fg.clearRect(0, 0, W, canvasH); fg.translate(0, -canvasY);
+  if (sun[1] + sun[2] > canvasY) { fg.fillStyle = '#fde4d3'; fg.beginPath(); fg.arc(...sun, 0, TAU); fg.fill() }
+  fg.fillStyle = '#fff8e6'; for (let i = 0; i < 60; i++) { const y = ((pseudo(i) * H - clock * (5 + pseudo(i + 9) * 9)) % H + H) % H; if (y < canvasY || y > canvasY + canvasH) continue; fg.globalAlpha = .35 + .35 * Math.sin(clock * 1.3 + i); fg.beginPath(); fg.arc(pseudo(i + 30) * W + Math.sin(clock * .4 + i) * 12, y, 1.2 + pseudo(i + 70) * 2, 0, TAU); fg.fill() } fg.globalAlpha = 1;
+  const n = Math.floor(far); for (let i = 0; i < n;) { // only the stretches near the screen
+    while (i < n && (path[i][1] < canvasY - 40 || path[i][1] > canvasY + canvasH + 40)) i++; let e = i; while (e < n && path[e][1] >= canvasY - 40 && path[e][1] <= canvasY + canvasH + 40) e++; if (e > i) satin(fg, path, i, e, size, RED, clock, s); i = e + 1 }
+  const q = path[Math.min(path.length - 1, Math.floor(head))]; if (q) { const r = size * (2.5 + .25 * Math.sin(clock * 2.4)); halo(fg, q[0], q[1], r); fg.fillStyle = '#fffdf0'; fg.beginPath(); fg.arc(q[0], q[1], size * .3, 0, TAU); fg.fill() }
+  for (const o of covers) if (o.seen && o.w) { o.g.setTransform(d, 0, 0, d, 0, 0); o.draw(o.g, o.w, o.h, clock + 2, o.touch) }
+};
+const step = dt => {
+  clock += dt; const to = goal(), d = to - head, cap = far < written - 2 ? written / 3.4 : 420;
+  head += Math.sign(d) * Math.min(Math.abs(d), cap * dt, Math.abs(d) * dt * 5 + 40 * dt); far = Math.max(far, head);
+  for (const o of covers) o.touch += (o.over - o.touch) * (1 - Math.exp(-dt * 6));
+};
+let last = 0, once = 0;
+const loop = t => { requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000); last = t; if (still.matches) { if (once === scrollY + W / 1e5 && t > 4000) return; once = scrollY + W / 1e5 } else if (!paused) step(dt); draw() };
+let seenW = 0, seenH = 0; const resized = new ResizeObserver(() => { const w = document.body.clientWidth, h = document.body.scrollHeight; if (w !== seenW || h !== seenH) { seenW = w; seenH = h; layout() } });
+resized.observe(document.body); layout(); requestAnimationFrame(loop);
+document.fonts?.ready.then(layout); still.addEventListener('change', layout);
+$('pausa').addEventListener('click', () => { paused = !paused; if (paused) far = head = Math.max(far, path.length - 1); $('pausa').textContent = paused ? 'Continuar movimento' : 'Pausar movimento' });
+}
+</script>
+</body>
+</html>

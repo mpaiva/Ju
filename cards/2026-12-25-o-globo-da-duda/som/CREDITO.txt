@@ -1,0 +1,3 @@
+caixinha.mp3: "O Tannenbaum" (O pinheirinho de Natal) e "Joy to the World", melodias em domínio público,
+em arranjo de caixinha de música feito e sintetizado para este cartão.
+Letras: Bellota e Bellota Text (SIL Open Font License, em fonts/bellota-LICENSE.txt).

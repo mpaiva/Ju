@@ -1,0 +1,4 @@
+musica.mp3: melodias natalinas tradicionais, em domínio público (Jingle Bells / Bate o Sino, Deck the Halls e
+We Wish You a Merry Christmas), em arranjo feito para este cartão.
+Piano tocado com amostras do Salamander Grand Piano, de Alexander Holm (CC BY 3.0,
+https://creativecommons.org/licenses/by/3.0/), via https://github.com/Tonejs/audio. As amostras foram filtradas e misturadas.
