@@ -1,0 +1,3 @@
+musica.mp3: melodia original, feita para este cartão.
+Piano tocado com amostras do Salamander Grand Piano, de Alexander Holm (CC BY 3.0,
+https://creativecommons.org/licenses/by/3.0/), via https://github.com/Tonejs/audio. As amostras foram filtradas e misturadas.

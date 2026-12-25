@@ -122,5 +122,19 @@ const CAPAS = {
     g.restore();
     g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 178, 0, TAU); g.stroke(); g.lineCap = 'round'; g.lineWidth = 11; g.globalAlpha = .55; g.beginPath(); g.arc(0, 0, 152, 3.45, 4.2); g.stroke(); g.globalAlpha = 1;
     g.restore();
+  } },
+
+  // Ju's paper card for Marcelo: waves under a drifting light, and the round seal with their initials
+  ondas: { fundo: '#0c2f45', tinta: '#f2fbf9', fonte: 'Caveat', desenho(g, w, h, t, touch) {
+    const b = palco(w, h), r = clamp(Math.min(w, h) / 8, 40, 76), gx = .5 - .4 * Math.cos(t * .35), gy = .42 + .2 * Math.sin(t * .5);
+    for (let k = 0; k * r / 2 < h + r * 1.5; k++) for (let x = (k % 2) * r - r; x < w + r * 2; x += 2 * r) {
+      const y = k * r / 2 + Math.sin(t * 1.1 + x / r * .55 + k * .5) * r * (.09 + .07 * touch), glow = Math.exp(-(((x / w - gx) / .5) ** 2 + ((y / h - gy) / .28) ** 2));
+      const base = mixc(mixc(mixc([52, 68, 112], [24, 92, 112], clamp(y / h * 1.6)), [28, 160, 140], glow), [12, 47, 69], clamp((y / h - .5) / .28)), line = mixc(base, [190, 245, 232], (.2 + .38 * glow) * (1 - .8 * clamp((y / h - .5) / .3)));
+      for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(x, y, r * (1 - i * .25), 0, TAU); g.fillStyle = rgb(mixc(base, [6, 24, 48], .1 * i)); g.fill(); g.lineWidth = r * .045; g.strokeStyle = rgb(line); g.stroke() }
+    }
+    const R = b.r * .82; if (w <= h * 1.15) b.y -= b.r * .22; g.fillStyle = 'rgba(4,24,38,.35)'; g.beginPath(); g.arc(b.x, b.y + R * .07, R * 1.02, 0, TAU); g.fill(); g.fillStyle = '#fbfcfa'; g.beginPath(); g.arc(b.x, b.y, R, 0, TAU); g.fill();
+    g.strokeStyle = '#14807f'; g.lineWidth = 2; g.beginPath(); g.arc(b.x, b.y, R * .93, 0, TAU); g.stroke();
+    g.fillStyle = '#1c2547'; g.font = `400 ${R * .5}px "Great Vibes",cursive`; g.textAlign = 'center'; g.fillText('J', b.x - R * .36, b.y + R * .16); g.fillText('M', b.x + R * .4, b.y + R * .16);
+    const p = (t % 1.6) / 1.6, pulso = 1 + .22 * Math.exp(-(((p - .12) / .07) ** 2)) + .08 * Math.exp(-(((p - .3) / .06) ** 2)); g.fillStyle = '#d92f5c'; g.beginPath(); coracao(g, b.x + R * .02, b.y + R * .02, R * .085 * pulso * (1 + .3 * touch)); g.fill();
   } }
 };

@@ -5,7 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#34446f">
 <title>Cinco anos de nós</title>
-<meta name="claude:search" content="A virtual anniversary card in Portuguese. A cover of teal and indigo waves opens like a paper card to show a handwritten love letter, and the back says I love you in seven languages.">
+<meta name="description" content="O cartão que a Ju fez para o Marcelo, agora com música.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://mpaiva.github.io/Ju/cards/2026-12-25-cinco-anos/">
+<meta property="og:title" content="Cinco anos de nós">
+<meta property="og:description" content="O cartão que a Ju fez para o Marcelo, agora com música.">
+<meta property="og:image" content="https://mpaiva.github.io/Ju/cards/2026-12-25-cinco-anos/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ondas azuis e verdes com as letras J e M e um coração">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A virtual anniversary card in Portuguese. A cover of teal and indigo waves opens like a paper card to show a love letter that writes itself in time with soft piano music, and the back says I love you in seven languages.">
 <style>
 @font-face{font-family:Caveat;src:url(fonts/caveat.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Great Vibes";src:url(fonts/great-vibes.woff2) format("woff2");font-display:swap}
@@ -35,13 +48,17 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 h1{margin:0;font-size:clamp(36px,9vmin,52px);line-height:1.05;font-weight:700}
 #seal button{background:var(--teal);color:#fff;position:relative}
 
+#sound{position:fixed;z-index:4;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:48px;height:48px;padding:12px;background:var(--teal);color:#fff;line-height:0}
+#sound svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on,.closed #sound{display:none}
+
 /* inside */
 main{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr)}
 main{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
 main>div{padding:clamp(36px,6vw,72px) clamp(22px,5vw,64px)}
 main>div+div{padding-top:0}
 p{margin:0 0 .85em;text-wrap:pretty}
-.hello{font-size:1.4em;line-height:1.2;font-weight:700}
+.hello{padding-right:44px;font-size:1.4em;line-height:1.2;font-weight:700}
 b{font-weight:700;text-decoration:underline double var(--teal) 1.5px;text-underline-offset:.16em}
 .happy{margin:1.3em 0;padding:.7em .8em .8em;border-radius:28px;background:#d5efea;text-align:center;font-size:1.25em;line-height:1.15;font-weight:700}
 .sign{text-align:right;margin-top:1.4em}
@@ -67,7 +84,7 @@ footer button{background:#7fe0cf;color:var(--deep)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .closed .initials svg,.sign .heart{animation:beat 1.6s ease-in-out infinite}
 @keyframes beat{0%,40%,100%{transform:scale(1)}12%{transform:scale(1.24)}26%{transform:scale(1.06)}}
-#sky{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 #sky svg{position:absolute;bottom:-60px;animation:float linear forwards}
 @keyframes float{0%{transform:translate(0,0) rotate(-14deg);opacity:0}10%{opacity:1}70%{opacity:1}100%{transform:translate(var(--x),-112vh) rotate(18deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){#cover,#stage{transition:none}*{animation:none!important}#pause{display:none}}
@@ -87,6 +104,7 @@ footer button{background:#7fe0cf;color:var(--deep)}
   <button id="pause" type="button">Pausar</button>
 </div></div>
 
+<button id="sound" type="button" aria-label="Música" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
 <div id="sky" aria-hidden="true"></div>
 
 <main id="inside" tabindex="-1" style="outline:0">
@@ -133,31 +151,53 @@ for(const el of document.querySelectorAll('main p:not(.happy),footer p')){
   }
   el.replaceChildren(...out);
 }
-let free=0,seen=null;
-const start=el=>{
-  const now=performance.now()/1000,at=Math.max(now,free);let t=at-now;
-  el.style.setProperty('--t',t+'s');
-  for(const w of el.querySelectorAll('.w')){const d=.07+w.textContent.length*.028;w.style.setProperty('--t',t+'s');w.style.setProperty('--d',d+'s');t+=d}
-  free=now+t+(el.querySelector('.w')?.2:.3);
-  el.classList.add('on');
+// Each block of the letter starts on its bar of the music: [second, seconds it lasts], in the order of the page.
+const CUES=[[3.26,3.16],[6.42,3.16],[9.57,6.32],[15.89,6.32],[22.21,6.32],[28.52,9.47],[37.99,6.32],[44.31,9.47],[53.78,12.63],[66.42,6.32],[72.73,9.47],[82.21,6.32],[88.52,1.58],[90.1,1.58],[91.68,1.58],[93.26,1.58],[94.84,1.58],[96.42,1.58],[97.99,1.58],[101.15,6.32]];
+const track=new Audio('som/musica.mp3');track.preload='auto';
+let playing=false,pos=0,busy=0,follow=true,y=0,vy=0,goal=null;
+const write=(el,secs)=>{
+  const ws=[...el.querySelectorAll('.w')],sum=ws.reduce((n,w)=>n+w.textContent.length+2,0);let t=0;
+  for(const w of ws){const d=(w.textContent.length+2)/sum*secs*.9;w.style.setProperty('--t',t+'s');w.style.setProperty('--d',d*.85+'s');t+=d}
+  el.classList.add('on');busy=pos+secs;
 };
 const reset=()=>{
-  seen?.disconnect();free=0;
+  playing=false;track.pause();
   for(const el of blocks){el.classList.remove('on');el.classList.toggle('ink',!still.matches);el.classList.toggle('fade',!el.querySelector('.w'))}
 };
-const finish=()=>{seen?.disconnect();for(const el of blocks)el.classList.remove('ink','fade','on')};
+const finish=()=>{follow=false;goal=null;for(const el of blocks)el.classList.remove('ink','fade','on')};
 const begin=()=>{
-  if(still.matches)return finish();
-  free=performance.now()/1000+.9;
-  seen=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){seen.unobserve(e.target);start(e.target)}},{rootMargin:'0px 0px -8% 0px'});
-  for(const el of blocks)seen.observe(el);
+  pos=busy=y=vy=0;goal=null;follow=!still.matches;playing=true;
+  try{track.currentTime=0}catch{}
+  track.play().catch(()=>{}); // without sound the letter still keeps time by itself
+  if(still.matches)finish();
 };
+const advance=dt=>{
+  if(!playing)return;
+  pos+=dt;
+  if(!track.paused&&track.currentTime>0&&Math.abs(track.currentTime-pos)>.25)pos=track.currentTime;
+  blocks.forEach((el,i)=>{
+    if(!el.classList.contains('ink')||el.classList.contains('on'))return;
+    const box=el.getBoundingClientRect(),seen=box.top<innerHeight*.92&&box.bottom>0;
+    if(pos>=CUES[i][0]){
+      write(el,CUES[i][1]);if(el.matches('.happy,.sign'))hearts();
+      if(follow)goal=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,scrollY+(box.top+box.bottom)/2-innerHeight*.5));
+    }else if(!follow&&seen&&pos>=busy&&pos>1.2)write(el,Math.min(3,CUES[i][1]*.4)); // the reader went ahead of the music
+  });
+  if(follow&&goal!==null){ // the page moves along with the writing, on a soft spring
+    vy+=((goal-y)*4-vy*4)*dt;y+=vy*dt;scrollTo(0,y);
+    if(Math.abs(goal-y)<.5&&Math.abs(vy)<2)goal=null;
+  }else{y=scrollY;vy=0}
+};
+for(const t of ['wheel','touchmove','keydown'])addEventListener(t,e=>{if(playing&&!root.classList.contains('closed')&&(t!=='keydown'||/^(Arrow|Page|Home|End| |Tab)/.test(e.key)))follow=false},{passive:true});
+$('sound').addEventListener('click',()=>{track.muted=!track.muted;$('sound').setAttribute('aria-pressed',!track.muted);if(!track.muted&&track.paused&&playing&&!track.ended)track.play().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)track.pause();else if(playing&&!track.ended)track.play().catch(()=>{})});
 inside.addEventListener('click',finish);
+let sweep=0;
 const hearts=()=>{
   if(still.matches)return;
   const sky=$('sky'),c=['#d92f5c','#14807f','#7fe0cf','#f58aa6'];
   sky.innerHTML=Array.from({length:26},(_,i)=>{const z=16+Math.random()*34;return `<svg viewBox="0 0 24 22" width="${z}" style="left:${Math.random()*96}%;fill:${c[i%4]};--x:${Math.random()*120-60}px;animation-duration:${3.5+Math.random()*3}s;animation-delay:${.3+Math.random()*1.8}s;opacity:0"><use href="#h"/></svg>`}).join('');
-  setTimeout(()=>sky.replaceChildren(),9000);
+  clearTimeout(sweep);sweep=setTimeout(()=>sky.replaceChildren(),9000);
 };
 const set=(closed,focus)=>{
   root.classList.toggle('closed',closed);
@@ -225,7 +265,8 @@ const draw=(s=0)=>{
 let clock=0;
 const ro=new ResizeObserver(()=>draw(clock));ro.observe(cv);
 let last=0;
-const tick=t=>{requestAnimationFrame(tick);if(still.matches||paused||dragged||!root.classList.contains('closed')||t-last<30)return;clock+=Math.min(t-last,50)/1000;last=t;draw(clock)};
+let beat=0;
+const tick=t=>{requestAnimationFrame(tick);advance(Math.min(t-beat,50)/1000);beat=t;if(still.matches||paused||dragged||!root.classList.contains('closed')||t-last<30)return;clock+=Math.min(t-last,50)/1000;last=t;draw(clock)};
 requestAnimationFrame(tick);
 }
 </script>

@@ -24,6 +24,8 @@
 @font-face{font-family:Rosarivo;font-style:italic;src:url(fonts/rosarivo-italic.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Averia;src:url(fonts/averia-serif.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Bellota;font-weight:700;src:url(fonts/bellota.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Caveat;font-weight:400 700;src:url(cards/2026-12-25-cinco-anos/fonts/caveat.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Great Vibes";src:url(cards/2026-12-25-cinco-anos/fonts/great-vibes.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light;--ink:#4b0f2c;--side:max(16px,5vw,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:#fbd3c6}
@@ -49,6 +51,7 @@ h2{margin:0 0 18px;font-weight:400;font-size:clamp(28px,1.6vw + 21px,40px);line-
 .pasta::before{content:"";position:absolute;left:0;bottom:calc(100% - 1px);width:min(58%,300px);height:44px;background:inherit;clip-path:polygon(0 14px,4px 4px,14px 0,calc(100% - 44px) 0,calc(100% - 30px) 5px,100% 100%,0 100%)}
 .pasta h2{position:relative;margin:-34px 0 .5em}
 .pasta .peca{min-height:560px;box-shadow:0 14px 26px -14px #0b2b48b0}
+.pasta.dele{background:#14696b}.pasta.dele>p{margin:0 0 1.1em;text-wrap:balance}
 .atalho{display:inline-block;padding:10px 8px;color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--ink);outline-offset:4px}
@@ -65,6 +68,7 @@ footer em{display:block;font-size:1.6em}
   <h1>Juliana, este cantinho é seu</h1>
   <p>Tudo o que eu fizer pra você vem morar aqui.</p>
   <a class="atalho" id="atalho" href="#duda" hidden>Pastinha da Duda</a>
+  <a class="atalho" id="atalhoDele" href="#marcelo" hidden>Pasta do Marcelo</a>
 </header>
 <main>
   <div class="vao"></div>
@@ -77,6 +81,10 @@ footer em{display:block;font-size:1.6em}
   <section id="duda" hidden>
     <div class="vao"></div>
     <div class="pasta" id="pasta"><h2>Duda</h2><div class="grade" id="gradeDuda"></div></div>
+  </section>
+  <section id="marcelo" hidden>
+    <div class="vao"></div>
+    <div class="pasta dele" id="pastaDele"><h2>Marcelo</h2><p>Os cartões que você me deu.</p><div class="grade" id="gradeDele"></div></div>
   </section>
 </main>
 <footer>
@@ -93,7 +101,7 @@ let W = 0, clock = 0, paused = false;
 // ---- the pieces ----
 const now = new Date(), hoje = String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
 const ordered = [...PECAS].sort((a, b) => b.data.localeCompare(a.data)); // same day keeps the order of the list
-const newest = ordered.filter(p => p.para !== 'duda'), hers = ordered.filter(p => p.para === 'duda'); // Duda has her own folder; the top of the page is always Ju's
+const newest = ordered.filter(p => !p.para), hers = ordered.filter(p => p.para === 'duda'), his = ordered.filter(p => p.para === 'marcelo'); // Duda and Marcelo have their own folders; the top of the page is always Ju's
 const chosen = newest.find(p => p.id === DESTAQUE), feast = newest.find(p => p.celebra === hoje), top = chosen || feast || newest[0];
 const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e };
 const covers = [];
@@ -109,6 +117,7 @@ const card = (p, first) => {
 if (top) $('destaque').append(card(top, true));
 const rest = newest.filter(p => p !== top); $('mais').hidden = !rest.length; $('grade').append(...rest.map(p => card(p)));
 $('duda').hidden = $('atalho').hidden = !hers.length; $('gradeDuda').append(...hers.map(p => card(p)));
+$('marcelo').hidden = $('atalhoDele').hidden = !his.length; $('gradeDele').append(...his.map(p => card(p)));
 const watch = new IntersectionObserver(es => es.forEach(e => { const o = covers.find(c => c.cv === e.target); o.seen = e.isIntersecting }), { rootMargin: '80px' }); covers.forEach(o => watch.observe(o.cv));
 
 // ---- one ribbon from the first word to the last, laid out around whatever is on the page ----
@@ -121,7 +130,7 @@ const layout = () => {
   size = clamp(k * .26, 18, 36); sun = [W / 2, y + k * .2, k * 2.15];
   const p = [[-70, y + k * .5], [x - k * .7, y + k * .25], ...JU.map(q => [x + q[0] * k, y + q[1] * k])];
   const start = curve(p), jEnd = evenly(start, GAP).length;
-  const blocks = [box($('destaque')), ...(rest.length ? [box($('grade'))] : []), ...(hers.length ? [box($('pasta'))] : [])], gaps = [...document.querySelectorAll('.vao')].filter(e => e.offsetHeight).map(box);
+  const blocks = [box($('destaque')), ...(rest.length ? [box($('grade'))] : []), ...(hers.length ? [box($('pasta'))] : []), ...(his.length ? [box($('pastaDele'))] : [])], gaps = [...document.querySelectorAll('.vao')].filter(e => e.offsetHeight).map(box);
   let side = 1; const line = [...p], edge = (s, B) => s > 0 ? B.r : B.l;
   line.push([Math.min(W + 30, x + k * 3.9), y + k * .9], [Math.min(W + 34, title.r + 60), title.t + 20]);
   gaps.forEach((G, i) => { // cross each gap with a loop, then run down behind the edge of what follows
@@ -164,7 +173,7 @@ let last = 0, once = 0;
 const loop = t => { requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000); last = t; if (still.matches) { if (once === scrollY + W / 1e5 && t > 4000) return; once = scrollY + W / 1e5 } else if (!paused) step(dt); draw() };
 let seenW = 0, seenH = 0; const resized = new ResizeObserver(() => { const w = document.body.clientWidth, h = document.body.scrollHeight; if (w !== seenW || h !== seenH) { seenW = w; seenH = h; layout() } });
 resized.observe(document.body); layout(); requestAnimationFrame(loop);
-document.fonts?.ready.then(layout); still.addEventListener('change', layout);
+document.fonts?.load('400 40px "Great Vibes"', 'JM'); document.fonts?.ready.then(layout); still.addEventListener('change', layout);
 $('pausa').addEventListener('click', () => { paused = !paused; if (paused) far = head = Math.max(far, path.length - 1); $('pausa').textContent = paused ? 'Continuar movimento' : 'Pausar movimento' });
 }
 </script>
