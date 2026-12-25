@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cinco anos de nós</title>
+<meta name="claude:search" content="A virtual anniversary card in Portuguese. A cover of teal and indigo waves opens like a paper card to show a handwritten love letter, and the back says I love you in seven languages.">
+<style>
+@font-face{font-family:Caveat;src:url(fonts/caveat.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Great Vibes";src:url(fonts/great-vibes.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--paper:#fbfcfa;--ink:#1c2547;--deep:#0c2f45;--teal:#14807f;--rose:#d92f5c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 clamp(25px,1.2vw + 20px,31px)/1.35 Caveat,"Segoe Print",cursive;overflow-x:clip}
+button{font:700 24px/1 Caveat,cursive;min-height:48px;padding:10px 26px 12px;border:0;border-radius:99px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+
+/* cover */
+#stage{position:fixed;inset:0;z-index:2;perspective:1800px;overflow:hidden;visibility:hidden;pointer-events:none;transition:visibility 0s 1.3s}
+#cover{position:absolute;inset:0;background:var(--deep);transform-origin:left;transform:rotateY(-105deg);transition:transform 1.3s cubic-bezier(.6,.05,.25,1);backface-visibility:hidden;display:grid;place-items:center;cursor:pointer}
+.closed #stage{visibility:visible;pointer-events:auto;transition:none}
+.closed #cover{transform:none}
+.closed{overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#seal{position:relative;width:min(84vw,70svh,520px);aspect-ratio:1;border-radius:50%;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vmin,20px);text-align:center;box-shadow:0 14px 34px #04182688}
+#seal::before{content:"";position:absolute;inset:3.2%;border:2px solid var(--teal);border-radius:50%;pointer-events:none}
+.initials{font:400 clamp(58px,17vmin,100px)/1 "Great Vibes",cursive;display:flex;align-items:center;gap:.22em}
+.initials svg{width:.36em;fill:var(--rose)}
+h1{margin:0;font-size:clamp(36px,9vmin,52px);line-height:1.05;font-weight:700}
+#seal button{background:var(--teal);color:#fff;position:relative}
+
+/* inside */
+main{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr)}
+main>div{padding:clamp(36px,6vw,72px) clamp(22px,5vw,64px)}
+main>div+div{padding-top:0}
+p{margin:0 0 .85em;text-wrap:pretty}
+.hello{font-size:1.4em;line-height:1.2;font-weight:700}
+b{font-weight:700;text-decoration:underline double var(--teal) 1.5px;text-underline-offset:.16em}
+.happy{margin:1.3em 0;padding:.7em .8em .8em;border-radius:28px;background:#d5efea;text-align:center;font-size:1.25em;line-height:1.15;font-weight:700}
+.sign{text-align:right;margin-top:1.4em}
+.sign strong{display:block;font:400 2.5em/1.15 "Great Vibes",cursive}
+.heart{display:inline-block;width:.6em;fill:var(--rose);vertical-align:.02em}
+@media(min-width:820px){main{grid-template-columns:repeat(2,minmax(0,1fr))}main>div+div{padding-top:clamp(36px,6vw,72px);background:linear-gradient(90deg,#1c254720,#1c254700 36px)}}
+
+/* back */
+footer{background:var(--deep);color:#f2fbf9;text-align:center;padding:clamp(48px,8vw,96px) 22px}
+ul{list-style:none;margin:0 auto 1em;padding:0;max-width:900px;display:flex;flex-wrap:wrap;justify-content:center;gap:.1em .8em;font-size:clamp(36px,5vw,56px);line-height:1.25;font-weight:700}
+li:nth-child(even){color:#7fe0cf}
+footer p{max-width:24em;margin:0 auto 1.4em}
+footer b{text-decoration-color:#7fe0cf}
+footer button{background:#7fe0cf;color:var(--deep)}
+
+/* motion */
+.w{display:inline-block;white-space:nowrap}
+.ink .w{clip-path:inset(-40% 105% -40% -5%)}
+.ink.on .w{animation:write var(--d,.2s) linear var(--t,0s) forwards}
+@keyframes write{to{clip-path:inset(-40% -8% -40% -5%)}}
+.ink.fade{opacity:0}
+.ink.fade.on{animation:rise .8s ease-out var(--t,0s) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.closed .initials svg,.sign .heart{animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,40%,100%{transform:scale(1)}12%{transform:scale(1.24)}26%{transform:scale(1.06)}}
+#sky{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#sky svg{position:absolute;bottom:-60px;animation:float linear forwards}
+@keyframes float{0%{transform:translate(0,0) rotate(-14deg);opacity:0}10%{opacity:1}70%{opacity:1}100%{transform:translate(var(--x),-112vh) rotate(18deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#cover,#stage{transition:none}*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="h" viewBox="0 0 24 22"><path d="M12 21C5 15.500 1 11.500 1 6.800 1 3.500 3.500 1 6.600 1 8.800 1 10.900 2.200 12 4.200 13.100 2.200 15.200 1 17.400 1 20.500 1 23 3.500 23 6.800 23 11.500 19 15.500 12 21Z"/></symbol></svg>
+
+<div id="stage"><div id="cover">
+  <canvas aria-hidden="true"></canvas>
+  <div id="seal">
+    <div class="initials" role="img" aria-label="J e M"><span>J</span><svg viewBox="0 0 24 22"><use href="#h"/></svg><span>M</span></div>
+    <h1>Cinco anos de nós</h1>
+    <button id="open" type="button">Abrir o cartão</button>
+  </div>
+</div></div>
+
+<div id="sky" aria-hidden="true"></div>
+
+<main id="inside" tabindex="-1" style="outline:0">
+  <div>
+    <p class="hello">Meu amor, meu anjo, meu Lelo,</p>
+    <p>Cinco anos de nós...</p>
+    <p>Há 5 anos, a vida nos presenteou e escolhemos dizer <b>SIM</b>.</p>
+    <p><b>SIM</b> ao amor, à cumplicidade, à beleza de <b>SOMAR</b>, à generosidade de dividir, e à felicidade de multiplicar.</p>
+    <p>Com você, aprendi que o <b>AMOR VERDADEIRO</b> não precisa ser complicado.</p>
+    <p>Ele mora na simplicidade dos gestos, na delicadeza do cuidado, na doação espontânea e nas mãos que <b>jamais</b> se soltam!</p>
+    <p>Ao seu lado, cresci, amadureci e descobri uma versão mais bonita de <b>MIM</b>.</p>
+    <p>Aprendi que a serenidade nasce do companheirismo, e que a nossa <b>FORÇA</b> está em sermos dois, sem jamais deixarmos de ser <b>NÓS</b>.</p>
+  </div>
+  <div>
+    <p>Que privilégio compartilhar a vida com <b>você</b>, amar e ser amada com tanta profundidade, encontrar no seu abraço o <b>meu abrigo</b> e no seu coração o meu <b>lar</b>.</p>
+    <p class="happy">Happy anniversary, meu anjo</p>
+    <p>O meu eterno <b>SIM</b> a você, a <b>NÓS</b> e a <b>TUDO</b> o que ainda vamos viver, meu amor!</p>
+    <div class="sign">Te amo infinitamente,<strong>Sua Jú</strong>
+      <svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><use href="#h"/></svg> Viva 25/12/2026 <svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><use href="#h"/></svg></div>
+  </div>
+</main>
+
+<footer>
+  <ul>
+    <li lang="en">I love you</li><li>Eu te amo</li><li lang="it">Ti amo</li><li lang="de">Ich liebe dich</li><li lang="fr">Je t'aime</li><li lang="ja-Latn">Aishiteru</li><li>Nhebbek <span lang="ar" dir="rtl">نحبك</span></li>
+  </ul>
+  <p>Em todas as línguas, lugares, meu coração escolheria <b>você</b>!</p>
+  <button id="close" type="button">Fechar o cartão</button>
+</footer>
+
+<script>
+{
+const root=document.documentElement,$=i=>document.getElementById(i),inside=$('inside'),foot=document.querySelector('footer');
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+
+// The letter writes itself word by word, each block waiting for the one before it.
+const blocks=[...document.querySelectorAll('main p,.sign,footer li,footer p')];
+for(const el of document.querySelectorAll('main p:not(.happy),footer p')){
+  let word=null;const out=[];
+  const add=n=>{if(!word){word=document.createElement('span');word.className='w';out.push(word)}word.append(n)};
+  for(const n of [...el.childNodes]){
+    if(n.nodeType!==3){add(n);continue}
+    for(const t of n.data.split(/(\s+)/)){if(!t)continue;if(/^\s+$/.test(t)){word=null;out.push(' ')}else add(t)}
+  }
+  el.replaceChildren(...out);
+}
+let free=0,seen=null;
+const start=el=>{
+  const now=performance.now()/1000,at=Math.max(now,free);let t=at-now;
+  el.style.setProperty('--t',t+'s');
+  for(const w of el.querySelectorAll('.w')){const d=.07+w.textContent.length*.028;w.style.setProperty('--t',t+'s');w.style.setProperty('--d',d+'s');t+=d}
+  free=now+t+(el.querySelector('.w')?.2:.3);
+  el.classList.add('on');
+};
+const reset=()=>{
+  seen?.disconnect();free=0;
+  for(const el of blocks){el.classList.remove('on');el.classList.toggle('ink',!still.matches);el.classList.toggle('fade',!el.querySelector('.w'))}
+};
+const finish=()=>{seen?.disconnect();for(const el of blocks)el.classList.remove('ink','fade','on')};
+const begin=()=>{
+  if(still.matches)return finish();
+  free=performance.now()/1000+.9;
+  seen=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){seen.unobserve(e.target);start(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+  for(const el of blocks)seen.observe(el);
+};
+inside.addEventListener('click',finish);
+const hearts=()=>{
+  if(still.matches)return;
+  const sky=$('sky'),c=['#d92f5c','#14807f','#7fe0cf','#f58aa6'];
+  sky.innerHTML=Array.from({length:26},(_,i)=>{const z=16+Math.random()*34;return `<svg viewBox="0 0 24 22" width="${z}" style="left:${Math.random()*96}%;fill:${c[i%4]};--x:${Math.random()*120-60}px;animation-duration:${3.5+Math.random()*3}s;animation-delay:${.3+Math.random()*1.8}s;opacity:0"><use href="#h"/></svg>`}).join('');
+  setTimeout(()=>sky.replaceChildren(),9000);
+};
+const set=(closed,focus)=>{
+  root.classList.toggle('closed',closed);
+  inside.inert=foot.inert=closed;
+  $('stage').inert=!closed;
+  if(closed){scrollTo(0,0);reset()}else if(focus){hearts();begin()}
+  if(focus)(closed?$('open'):inside).focus({preventScroll:true});
+};
+$('cover').addEventListener('click',()=>set(false,true));
+$('close').addEventListener('click',()=>set(true,true));
+set(true,false);
+
+// Overlapping wave scales, swaying under a moving foil light.
+const cv=document.querySelector('canvas'),mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const draw=(s=0)=>{
+  const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2),g=cv.getContext('2d');
+  if(!w||!h)return;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  g.setTransform(d,0,0,d,0,0);
+  const gx=.5-.42*Math.cos(s*.35),gy=.6+.22*Math.sin(s*.5);
+  const r=Math.max(44,Math.min(w,h)/8);
+  for(let k=0;k*r/2<h+r*1.5;k++)for(let x=(k%2)*r-r;x<w+r*2;x+=2*r){
+    const y=k*r/2+Math.sin(s*1.1+x/r*.55+k*.5)*r*.09,glow=Math.exp(-(((x/w-gx)/.5)**2+((y/h-gy)/.28)**2)),low=Math.max(0,(y/h-.7)/.4);
+    let base=mix(mix([52,68,112],[24,92,112],Math.min(1,y/h*1.3)),[28,160,140],glow);
+    base=mix(base,[8,34,58],Math.min(1,low));
+    const line=mix(base,[190,245,232],.2+.38*glow);
+    for(let i=0;i<4;i++){
+      g.beginPath();g.arc(x,y,r*(1-i*.25),0,7);
+      g.fillStyle=`rgb(${mix(base,[6,24,48],.1*i)})`;g.fill();
+      g.lineWidth=r*.045;g.strokeStyle=`rgb(${line})`;g.stroke();
+    }
+  }
+};
+const ro=new ResizeObserver(()=>draw(performance.now()/1000));ro.observe(cv);
+let last=0;
+const tick=t=>{requestAnimationFrame(tick);if(still.matches||t-last<30||getComputedStyle($('stage')).visibility==='hidden')return;last=t;draw(t/1000)};
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
