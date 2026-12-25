@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#34446f">
 <title>Cinco anos de nós</title>
 <meta name="claude:search" content="A virtual anniversary card in Portuguese. A cover of teal and indigo waves opens like a paper card to show a handwritten love letter, and the back says I love you in seven languages.">
 <style>
@@ -10,13 +11,19 @@
 @font-face{font-family:"Great Vibes";src:url(fonts/great-vibes.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light;--paper:#fbfcfa;--ink:#1c2547;--deep:#0c2f45;--teal:#14807f;--rose:#d92f5c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:500 clamp(25px,1.2vw + 20px,31px)/1.35 Caveat,"Segoe Print",cursive;overflow-x:clip}
-button{font:700 24px/1 Caveat,cursive;min-height:48px;padding:10px 26px 12px;border:0;border-radius:99px;cursor:pointer}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 clamp(1.5625rem,1.2vw + 1.25rem,1.95rem)/1.45 Caveat,"Segoe Print",cursive;overflow-x:clip}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button{font:700 1.5rem/1 Caveat,cursive;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:scale .15s ease-out;min-height:48px;padding:10px 26px 12px;border:0;border-radius:99px;cursor:pointer}
+button:active{scale:.96}
 button:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+
+footer button:focus-visible,#pause:focus-visible{outline-color:#fff}
 
 /* cover */
 #stage{position:fixed;inset:0;z-index:2;perspective:1800px;overflow:hidden;visibility:hidden;pointer-events:none;transition:visibility 0s 1.3s}
-#cover{position:absolute;inset:0;background:var(--deep);transform-origin:left;transform:rotateY(-105deg);transition:transform 1.3s cubic-bezier(.6,.05,.25,1);backface-visibility:hidden;display:grid;place-items:center;cursor:pointer}
+#cover{position:absolute;inset:0;background:var(--deep);transform-origin:left;transform:rotateY(-105deg);transition:transform 1.3s cubic-bezier(.6,.05,.25,1);backface-visibility:hidden;display:grid;place-items:center;cursor:grab;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
+#cover.drag{transition:none;cursor:grabbing}
+#pause{position:absolute;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#0c2f45;color:#f2fbf9;font-size:1.25rem}
 .closed #stage{visibility:visible;pointer-events:auto;transition:none}
 .closed #cover{transform:none}
 .closed{overflow:hidden}
@@ -30,6 +37,7 @@ h1{margin:0;font-size:clamp(36px,9vmin,52px);line-height:1.05;font-weight:700}
 
 /* inside */
 main{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr)}
+main{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
 main>div{padding:clamp(36px,6vw,72px) clamp(22px,5vw,64px)}
 main>div+div{padding-top:0}
 p{margin:0 0 .85em;text-wrap:pretty}
@@ -42,7 +50,7 @@ b{font-weight:700;text-decoration:underline double var(--teal) 1.5px;text-underl
 @media(min-width:820px){main{grid-template-columns:repeat(2,minmax(0,1fr))}main>div+div{padding-top:clamp(36px,6vw,72px);background:linear-gradient(90deg,#1c254720,#1c254700 36px)}}
 
 /* back */
-footer{background:var(--deep);color:#f2fbf9;text-align:center;padding:clamp(48px,8vw,96px) 22px}
+footer{background:var(--deep);color:#f2fbf9;text-align:center;padding:clamp(48px,8vw,96px) 22px calc(clamp(48px,8vw,96px) + env(safe-area-inset-bottom,0px))}
 ul{list-style:none;margin:0 auto 1em;padding:0;max-width:900px;display:flex;flex-wrap:wrap;justify-content:center;gap:.1em .8em;font-size:clamp(36px,5vw,56px);line-height:1.25;font-weight:700}
 li:nth-child(even){color:#7fe0cf}
 footer p{max-width:24em;margin:0 auto 1.4em}
@@ -62,7 +70,8 @@ footer button{background:#7fe0cf;color:var(--deep)}
 #sky{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 #sky svg{position:absolute;bottom:-60px;animation:float linear forwards}
 @keyframes float{0%{transform:translate(0,0) rotate(-14deg);opacity:0}10%{opacity:1}70%{opacity:1}100%{transform:translate(var(--x),-112vh) rotate(18deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){#cover,#stage{transition:none}*{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#cover,#stage{transition:none}*{animation:none!important}#pause{display:none}}
+.paused .initials svg{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -75,6 +84,7 @@ footer button{background:#7fe0cf;color:var(--deep)}
     <h1>Cinco anos de nós</h1>
     <button id="open" type="button">Abrir o cartão</button>
   </div>
+  <button id="pause" type="button">Pausar</button>
 </div></div>
 
 <div id="sky" aria-hidden="true"></div>
@@ -82,7 +92,7 @@ footer button{background:#7fe0cf;color:var(--deep)}
 <main id="inside" tabindex="-1" style="outline:0">
   <div>
     <p class="hello">Meu amor, meu anjo, meu Celo,</p>
-    <p>Cinco anos de nós...</p>
+    <p>Cinco anos de nós…</p>
     <p>Há 5 anos, a vida nos presenteou e escolhemos dizer <b>SIM</b>.</p>
     <p><b>SIM</b> ao amor, à cumplicidade, à beleza de <b>SOMAR</b>, à generosidade de dividir, e à felicidade de multiplicar.</p>
     <p>Com você, aprendi que o <b>AMOR VERDADEIRO</b> não precisa ser complicado.</p>
@@ -101,7 +111,7 @@ footer button{background:#7fe0cf;color:var(--deep)}
 
 <footer>
   <ul>
-    <li lang="en">I love you</li><li>Eu te amo</li><li lang="it">Ti amo</li><li lang="de">Ich liebe dich</li><li lang="fr">Je t'aime</li><li lang="ja-Latn">Aishiteru</li><li>Nhebbek <span lang="ar" dir="rtl">نحبك</span></li>
+    <li lang="en">I love you</li><li>Eu te amo</li><li lang="it">Ti amo</li><li lang="de">Ich liebe dich</li><li lang="fr">Je t’aime</li><li lang="ja-Latn">Aishiteru</li><li>Nhebbek <span lang="ar" dir="rtl">نحبك</span></li>
   </ul>
   <p>Em todas as línguas, lugares, meu coração escolheria <b>você</b>!</p>
   <button id="close" type="button">Fechar o cartão</button>
@@ -152,12 +162,43 @@ const hearts=()=>{
 const set=(closed,focus)=>{
   root.classList.toggle('closed',closed);
   inside.inert=foot.inert=closed;
+  document.querySelector('meta[name=theme-color]').content=closed?'#34446f':'#fbfcfa';
   $('stage').inert=!closed;
   if(closed){scrollTo(0,0);reset()}else if(focus){hearts();begin()}
   if(focus)(closed?$('open'):inside).focus({preventScroll:true});
 };
-$('cover').addEventListener('click',()=>set(false,true));
-$('close').addEventListener('click',()=>set(true,true));
+const cover=$('cover'),TURN=1.3;
+const open=(secs=TURN)=>{cover.style.transitionDuration=secs+'s';set(false,true)};
+
+// Drag the cover left to open it: it follows the finger, then finishes at the finger's speed.
+let g=null,dragged=false;
+cover.addEventListener('pointerdown',e=>{
+  dragged=false;
+  if(e.isPrimary&&e.button===0&&!e.target.closest('button'))g={id:e.pointerId,x:e.clientX,a:0,v:0,t:e.timeStamp};
+});
+cover.addEventListener('pointermove',e=>{
+  if(!g||e.pointerId!==g.id)return;
+  const dx=g.x-e.clientX;
+  if(!dragged){if(Math.abs(dx)<6)return;dragged=true;cover.setPointerCapture(g.id);cover.classList.add('drag')}
+  const a=dx>0?Math.min(105,dx/innerWidth*130):Math.max(-4,dx*.04),dt=e.timeStamp-g.t;
+  if(dt>0){g.v=.6*(a-g.a)/dt*1000+.4*g.v;g.t=e.timeStamp;g.a=a}
+  cover.style.transform=`rotateY(${-a}deg)`;
+});
+const release=e=>{
+  if(!g||e.pointerId!==g.id)return;
+  const {a}=g,v=e.timeStamp-g.t>80?0:g.v;g=null;
+  if(!dragged)return;
+  setTimeout(()=>dragged=false,300);
+  cover.classList.remove('drag');
+  const go=e.type==='pointerup'&&(a>42||v>120);
+  if(go)open(Math.min(1,Math.max(.35,(105-a)/Math.max(v,110))));else cover.style.transitionDuration='.3s';
+  cover.style.transform='';
+};
+cover.addEventListener('pointerup',release);cover.addEventListener('pointercancel',release);
+cover.addEventListener('click',e=>{if(dragged){dragged=false;return}if(!e.target.closest('#pause'))open()});
+let paused=false;
+$('pause').addEventListener('click',()=>{paused=!paused;root.classList.toggle('paused',paused);$('pause').textContent=paused?'Mover':'Pausar'});
+$('close').addEventListener('click',()=>{cover.style.transitionDuration='';set(true,true)});
 set(true,false);
 
 // Overlapping wave scales, swaying under a moving foil light.
@@ -181,9 +222,10 @@ const draw=(s=0)=>{
     }
   }
 };
-const ro=new ResizeObserver(()=>draw(performance.now()/1000));ro.observe(cv);
+let clock=0;
+const ro=new ResizeObserver(()=>draw(clock));ro.observe(cv);
 let last=0;
-const tick=t=>{requestAnimationFrame(tick);if(still.matches||t-last<30||getComputedStyle($('stage')).visibility==='hidden')return;last=t;draw(t/1000)};
+const tick=t=>{requestAnimationFrame(tick);if(still.matches||paused||dragged||!root.classList.contains('closed')||t-last<30)return;clock+=Math.min(t-last,50)/1000;last=t;draw(clock)};
 requestAnimationFrame(tick);
 }
 </script>
